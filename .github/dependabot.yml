@@ -1,0 +1,100 @@
+# Version updates. Several versions are pinned in lockstep in places Dependabot cannot
+# update (setup-node `node-version`, setup-uv `version`, the uv `COPY --from` tag,
+# .pre-commit-config.yaml); those are bumped by hand.
+# The pre-commit ecosystem is left out on purpose: every hook rev is such a lockstep pin.
+# Version updates are minor and patch only (majors are done by hand), except for
+# GitHub Actions, whose majors come grouped with the rest.
+# Version updates run monthly (first of the month, 06:00 Berlin). Automated security fixes
+# are off in the repo settings: alerts open no PR and are fixed by hand
+# (.claude/skills/dependabot-alerts). The `*-security` groups below only take effect if
+# that setting is turned on.
+version: 2
+
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+      time: "06:00"
+      timezone: Europe/Berlin
+    cooldown:
+      default-days: 7
+    labels: [dependencies, github-actions]
+    groups:
+      # All update types, majors included, in one PR.
+      github-actions:
+        patterns: ["*"]
+      github-actions-security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: monthly
+      time: "06:00"
+      timezone: Europe/Berlin
+    cooldown:
+      default-days: 7
+      exclude: ["node"]          # Node patch images are security releases
+    labels: [dependencies, docker]
+    ignore:
+      # requires-python ==3.12.*, .python-version, setup-uv python-version: a Python
+      # bump is a deliberate multi-file change.
+      - dependency-name: python
+        versions: [">= 3.13"]
+      # Major updates are bumped by hand (security alerts still come).
+      - dependency-name: "*"
+        update-types: [version-update:semver-major]
+    groups:
+      docker-minor-patch:
+        update-types: [minor, patch]
+        patterns: ["*"]
+
+  - package-ecosystem: uv
+    directory: /                 # pyproject.toml + uv.lock
+    schedule:
+      interval: monthly
+      time: "06:00"
+      timezone: Europe/Berlin
+    cooldown:
+      default-days: 7
+    labels: [dependencies, python]
+    ignore:
+      # Pinned in lockstep with .pre-commit-config.yaml, which Dependabot cannot update;
+      # bumped by hand. A name-level ignore would also block security updates if they
+      # were turned on, so their alerts always need fixing by hand.
+      - dependency-name: black
+      - dependency-name: isort
+      - dependency-name: flake8
+      # Major updates are bumped by hand (security alerts still come).
+      - dependency-name: "*"
+        update-types: [version-update:semver-major]
+    groups:
+      python-minor-patch:
+        update-types: [minor, patch]
+        patterns: ["*"]
+      python-security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: monthly
+      time: "06:00"
+      timezone: Europe/Berlin
+    cooldown:
+      default-days: 7
+    labels: [dependencies, javascript]
+    ignore:
+      # Major updates are bumped by hand (security alerts still come).
+      - dependency-name: "*"
+        update-types: [version-update:semver-major]
+    groups:
+      frontend-minor-patch:
+        update-types: [minor, patch]
+        patterns: ["*"]
+      frontend-security:
+        applies-to: security-updates
+        patterns: ["*"]

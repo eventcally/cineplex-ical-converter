@@ -88,3 +88,17 @@ venv.bak/
 
 # mypy
 .mypy_cache/
+
+# Vue 3 frontend build outputs
+project/presentation/web/static/dist/
+frontend/node_modules/
+node_modules
+
+# Local tool and OS state
+tmp/
+.DS_Store
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+
+# Playwright MCP session logs
+.playwright-mcp/

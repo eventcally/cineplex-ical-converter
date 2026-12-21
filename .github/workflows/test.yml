@@ -1,0 +1,32 @@
+name: Tests
+
+on: [pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v7
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.12.1"
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      # No services needed: the programme source is mocked with requests-mock.
+      - name: Run tests
+        run: uv run --no-sync pytest --cov=project
+
+      - name: Coverage report
+        run: |
+          uv run --no-sync coverage report --precision=2 --fail-under=100
+          uv run --no-sync coverage report --precision=2 --skip-covered --format=markdown >> "$GITHUB_STEP_SUMMARY"

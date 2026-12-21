@@ -25,3 +25,14 @@
 README.md
 tmp
 venv
+venv/
+.venv/
+htmlcov/
+.pytest_cache/
+.coverage
+.coverage.*
+tests/
+project/presentation/web/static/dist
+**/.DS_Store
+.claude/
+.github/
