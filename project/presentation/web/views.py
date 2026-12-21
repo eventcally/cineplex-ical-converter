@@ -1,6 +1,5 @@
-from flask import Blueprint, Response, abort, render_template, request
+from flask import Blueprint, Response, abort, request
 
-from project.presentation.web.boot import build_boot_data
 from project.presentation.web.ical import build_calendar
 from project.services.program import (
     DEFAULT_CITY,
@@ -30,27 +29,10 @@ def _ical_response() -> Response:
     )
 
 
-def _asks_for_html() -> bool:
-    # Only an explicit text/html counts (browsers send it); `*/*` alone, as sent by
-    # calendar clients and curl, does not.
-    return any(mimetype == "text/html" for mimetype, _ in request.accept_mimetypes)
-
-
 @web_bp.route("/")
 def index():
-    """The Vue frontend for browsers; the feed for everything else.
-
-    `/` and `/?city=<slug>` were the feed URLs before the frontend existed and are
-    subscribed to by calendar clients, so they keep answering text/calendar.
-    """
-    if "city" in request.args or not _asks_for_html():
-        response = _ical_response()
-    else:
-        response = Response(
-            render_template("shell.html", entry="public", boot=build_boot_data())
-        )
-    response.vary.add("Accept")
-    return response
+    """The feed: `/` and `/?city=<slug>` are the URLs calendar clients subscribe to."""
+    return _ical_response()
 
 
 @web_bp.route("/ical")

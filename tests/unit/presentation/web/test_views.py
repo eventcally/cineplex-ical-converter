@@ -25,28 +25,14 @@ def test_ical_defaults_to_goslar(client, cinema):
 
 @pytest.mark.parametrize(
     "headers",
-    [{}, {"Accept": "*/*"}, {"Accept": "text/calendar"}],
+    [{}, {"Accept": "*/*"}, {"Accept": "text/calendar"}, {"Accept": BROWSER_ACCEPT}],
 )
-def test_index_keeps_serving_the_feed_to_calendar_clients(client, cinema, headers):
-    response = client.get("/", headers=headers)
-
-    _assert_feed(response)
-    assert "Accept" in response.vary
+def test_index_is_the_feed(client, cinema, headers):
+    _assert_feed(client.get("/", headers=headers))
 
 
-def test_index_with_city_is_the_feed_even_for_browsers(client, cinema):
-    _assert_feed(client.get("/?city=goslar", headers={"Accept": BROWSER_ACCEPT}))
-
-
-def test_index_serves_the_shell_to_browsers(client):
-    response = client.get("/", headers={"Accept": BROWSER_ACCEPT})
-
-    assert response.status_code == 200
-    assert response.mimetype == "text/html"
-    assert "Accept" in response.vary
-    html = response.get_data(as_text=True)
-    assert '<div id="app"></div>' in html
-    assert '{"bffBase": "/bff", "defaultCity": "goslar"}' in html
+def test_index_with_city(client, cinema):
+    _assert_feed(client.get("/?city=goslar"))
 
 
 def test_ical_invalid_city(client):

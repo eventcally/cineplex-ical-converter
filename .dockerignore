@@ -32,7 +32,6 @@ htmlcov/
 .coverage
 .coverage.*
 tests/
-project/presentation/web/static/dist
 **/.DS_Store
 .claude/
 .github/

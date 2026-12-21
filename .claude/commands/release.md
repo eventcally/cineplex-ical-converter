@@ -17,7 +17,7 @@ Everything goes through `.scripts/release.sh`; never create tags or releases by 
 
 2. **Pick the version** (skip if `$ARGUMENTS` names one)
    - Read the merged PRs since the last tag: `git log --merges --format='%s%n%b' <last_tag>..origin/main` plus the generated notes from the dry run.
-   - Propose `minor` when any PR adds or changes user-visible features, the feed (URLs, event UIDs, content), BFF behaviour or config/env vars; `patch` when it is only fixes, dependency bumps, CI, docs, tests or refactoring. Never propose `major` on your own.
+   - Propose `minor` when any PR adds or changes user-visible features, the feed (URLs, event UIDs, content) or config/env vars; `patch` when it is only fixes, dependency bumps, CI, docs, tests or refactoring. Never propose `major` on your own.
    - List any change that needs attention at deploy time (new or renamed env var, changed feed URL or port) — the deployment repo is updated by hand.
 
 3. **Confirm**

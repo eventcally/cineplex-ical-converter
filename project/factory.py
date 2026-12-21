@@ -8,15 +8,7 @@ from project.reverse_proxied import ReverseProxied
 
 
 def create_app() -> Flask:
-    app = Flask(
-        "project",
-        static_folder="presentation/web/static",
-        template_folder="presentation/web/templates",
-    )
-
-    # Set by the "Flask (Vite dev server)" launch configuration: the shell then loads
-    # the frontend from the Vite dev server instead of the built bundle.
-    app.config["VITE_DEV_SERVER_URL"] = os.getenv("VITE_DEV_SERVER_URL")
+    app = Flask("project", static_folder=None)
 
     # Proxy handling
     preferred_url_scheme = os.getenv("PREFERRED_URL_SCHEME")
@@ -35,11 +27,8 @@ def create_app() -> Flask:
     init_logger_with_one_line_formatter(logging.getLogger())
     init_logger_with_one_line_formatter(app.logger)
 
-    # Channels
-    from project.presentation.bff import init_bff
     from project.presentation.web import init_web
 
     init_web(app)
-    init_bff(app)
 
     return app

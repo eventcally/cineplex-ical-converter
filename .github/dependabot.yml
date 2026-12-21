@@ -1,6 +1,6 @@
 # Version updates. Several versions are pinned in lockstep in places Dependabot cannot
-# update (setup-node `node-version`, setup-uv `version`, the uv `COPY --from` tag,
-# .pre-commit-config.yaml); those are bumped by hand.
+# update (setup-uv `version`, the uv `COPY --from` tag, .pre-commit-config.yaml); those
+# are bumped by hand.
 # The pre-commit ecosystem is left out on purpose: every hook rev is such a lockstep pin.
 # Version updates are minor and patch only (majors are done by hand), except for
 # GitHub Actions, whose majors come grouped with the rest.
@@ -36,7 +36,6 @@ updates:
       timezone: Europe/Berlin
     cooldown:
       default-days: 7
-      exclude: ["node"]          # Node patch images are security releases
     labels: [dependencies, docker]
     ignore:
       # requires-python ==3.12.*, .python-version, setup-uv python-version: a Python
@@ -78,23 +77,3 @@ updates:
         applies-to: security-updates
         patterns: ["*"]
 
-  - package-ecosystem: npm
-    directory: /frontend
-    schedule:
-      interval: monthly
-      time: "06:00"
-      timezone: Europe/Berlin
-    cooldown:
-      default-days: 7
-    labels: [dependencies, javascript]
-    ignore:
-      # Major updates are bumped by hand (security alerts still come).
-      - dependency-name: "*"
-        update-types: [version-update:semver-major]
-    groups:
-      frontend-minor-patch:
-        update-types: [minor, patch]
-        patterns: ["*"]
-      frontend-security:
-        applies-to: security-updates
-        patterns: ["*"]

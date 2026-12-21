@@ -9,7 +9,7 @@ argument-hint: [github-issues]
 
 ## Objective
 
-Build an understanding of this Flask + Vue codebase (Cineplex ical converter: a cinema
+Build an understanding of this Flask codebase (Cineplex ical converter: a cinema
 programme as an iCalendar feed) by reading its few key files.
 
 ## Process
@@ -32,10 +32,8 @@ Use the issue title, body, labels, and comments to understand what work is expec
 1. Read `CLAUDE.md` and `AGENTS.md` for conventions and pitfalls
 2. Study the app wiring: `project/factory.py` (`create_app`), `bootstrap.py` (entrypoint)
 3. Study the programme source: `project/services/program.py`
-4. Study the delivery channels: `project/presentation/web/` (feed, shell, Vite tags) and
-   `project/presentation/bff/` (`bff_route`, schemas, OpenAPI)
-5. Study the frontend: `frontend/src/apps/public/`, `frontend/src/shared/`
-6. Check recent commits with `git log --oneline -5`
+4. Study the web channel: `project/presentation/web/` (feed routes, `ical.py`)
+5. Check recent commits with `git log --oneline -5`
 
 ## Output
 
@@ -43,8 +41,8 @@ Produce a scannable summary of what you learned:
 
 - **Project Purpose**: One sentence
 - **Tech Stack**
-- **URLs**: what `/`, `/ical` and `/bff/program` answer, and to whom
-- **Key Patterns**: service errors per channel, BFF contract generation, feed as a wire contract
+- **URLs**: what `/` and `/ical` answer
+- **Key Patterns**: service errors, feed as a wire contract
 - **Current State**: Recent commits, current branch, any issue context loaded
 
 Use bullet points. Keep it concise.

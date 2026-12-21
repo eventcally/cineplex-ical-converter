@@ -20,16 +20,10 @@ def test_preferred_url_scheme(monkeypatch):
 
     assert app.config["PREFERRED_URL_SCHEME"] == "https"
     with app.test_client() as client:
-        client.get("/bff/nope")
+        client.get("/nope")
         from flask import request
 
         assert request.scheme == "https"
-
-
-def test_vite_dev_server_url(monkeypatch):
-    monkeypatch.setenv("VITE_DEV_SERVER_URL", "http://localhost:5173")
-
-    assert create_app().config["VITE_DEV_SERVER_URL"] == "http://localhost:5173"
 
 
 @pytest.fixture
