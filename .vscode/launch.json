@@ -7,14 +7,45 @@
       "request": "launch",
       "module": "flask",
       "env": {
-        "FLASK_APP": "project",
-        "FLASK_ENV": "development",
+        "FLASK_APP": "bootstrap.py",
         "FLASK_DEBUG": "1",
         "FLASK_RUN_PORT": "5003"
       },
-      "args": ["run", "--no-debugger"],
+      "args": [
+        "run",
+        "--no-debugger"
+      ],
       "justMyCode": false,
-      "jinja": true
+      "jinja": true,
+      "console": "integratedTerminal",
+      "consoleName": "Flask"
+    },
+    {
+      "name": "Gunicorn",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "gunicorn",
+      "args": [
+        "-c",
+        "gunicorn.conf.py",
+        "-w",
+        "1",
+        "main:app"
+      ],
+      "justMyCode": false,
+      "console": "integratedTerminal",
+      "consoleName": "Gunicorn"
+    },
+    {
+      "name": "Debug Unit Test",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "purpose": [
+        "debug-test"
+      ],
+      "console": "integratedTerminal",
+      "justMyCode": false
     }
   ]
 }

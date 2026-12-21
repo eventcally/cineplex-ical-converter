@@ -1,0 +1,34 @@
+[project]
+name = "cineplex-ical-converter"
+version = "0.0.0"
+description = "Cineplex cinema programme as an iCalendar feed (Flask)"
+requires-python = "==3.12.*"
+dependencies = [
+    "beautifulsoup4>=4.12.3",
+    "Flask>=3.0.3",
+    "gunicorn>=22.0.0",
+    "icalendar>=5.0.11",
+    "python-dotenv>=1.0.0",
+    "requests>=2.33.0",
+]
+
+[dependency-groups]
+dev = [
+    # Exact pins: black/isort/flake8 must match .pre-commit-config.yaml (lint.yml runs these from uv.lock).
+    "pytest==9.2.0",
+    "pytest-cov==4.1.0",
+    "requests-mock==1.12.1",
+    "coverage==7.17.2",
+    "black==26.10.1",
+    "isort==5.12.0",
+    "flake8==6.1.0",
+    "pre-commit==3.8.0",
+    "debugpy==1.8.22",
+]
+
+[tool.uv]
+# An application, not a library: `uv sync` installs the dependencies only, never the
+# project itself, so no [build-system] is needed.
+package = false
+# Lock only for the platforms we run on (macOS dev, Linux CI/Docker).
+environments = ["sys_platform == 'darwin'", "sys_platform == 'linux'"]

@@ -88,3 +88,12 @@ venv.bak/
 
 # mypy
 .mypy_cache/
+
+# Local tool and OS state
+tmp/
+.DS_Store
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+
+# Playwright MCP session logs
+.playwright-mcp/
